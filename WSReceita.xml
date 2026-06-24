@@ -1,0 +1,232 @@
+<definitions name='WSReceita' targetNamespace='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns='http://schemas.xmlsoap.org/wsdl/' xmlns:soap='http://schemas.xmlsoap.org/wsdl/soap/' xmlns:tns='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
+ <types>
+  <xs:schema targetNamespace='http://servicoweb.siop.sof.planejamento.gov.br/' version='1.0' xmlns:tns='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns:xs='http://www.w3.org/2001/XMLSchema'>
+   <xs:element name='captarBaseExterna' type='tns:captarBaseExterna'/>
+   <xs:element name='captarBaseExternaResponse' type='tns:captarBaseExternaResponse'/>
+   <xs:element name='consultarDetalhesPorGrupo' type='tns:consultarDetalhesPorGrupo'/>
+   <xs:element name='consultarDetalhesPorGrupoResponse' type='tns:consultarDetalhesPorGrupoResponse'/>
+   <xs:element name='consultarDisponibilidadeCaptacaoBaseExterna' type='tns:consultarDisponibilidadeCaptacaoBaseExterna'/>
+   <xs:element name='consultarDisponibilidadeCaptacaoBaseExternaResponse' type='tns:consultarDisponibilidadeCaptacaoBaseExternaResponse'/>
+   <xs:complexType name='consultarDisponibilidadeCaptacaoBaseExterna'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='credencial' type='tns:credencialDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='credencialDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:baseDTO'>
+      <xs:sequence>
+       <xs:element minOccurs='0' name='email' type='xs:string'/>
+       <xs:element minOccurs='0' name='perfil' type='xs:int'/>
+       <xs:element name='senha' type='xs:string'/>
+       <xs:element name='usuario' type='xs:string'/>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType abstract='true' name='baseDTO'>
+    <xs:sequence/>
+   </xs:complexType>
+   <xs:complexType name='consultarDisponibilidadeCaptacaoBaseExternaResponse'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='return' type='tns:retornoCaptacaoBaseExternaDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='retornoCaptacaoBaseExternaDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:retornoDTO'>
+      <xs:sequence>
+       <xs:element name='captacoesBaseExterna'>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element maxOccurs='unbounded' minOccurs='0' name='captacaoBaseExterna' type='tns:captacaoBaseExternaDTO'/>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name='retornoDTO'>
+    <xs:sequence>
+     <xs:element maxOccurs='unbounded' minOccurs='0' name='mensagensErro' nillable='true' type='xs:string'/>
+     <xs:element name='sucesso' type='xs:boolean'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='captacaoBaseExternaDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:baseDTO'>
+      <xs:sequence>
+       <xs:element minOccurs='0' name='codigoCaptacaoBaseExterna' type='xs:int'/>
+       <xs:element minOccurs='0' name='descricao' type='xs:string'/>
+       <xs:element name='detalhesBaseExterna'>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element maxOccurs='unbounded' minOccurs='0' name='detalheBaseExterna' type='tns:captacaoDetalheBaseExternaDTO'/>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+       <xs:element minOccurs='0' name='disponibilidades'>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element maxOccurs='unbounded' minOccurs='0' name='disponibilidade' type='tns:disponibilidadeCaptacaoBaseExternaDTO'/>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name='captacaoDetalheBaseExternaDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:baseDTO'>
+      <xs:sequence>
+       <xs:element minOccurs='0' name='codigoNaturezaReceita' type='xs:string'/>
+       <xs:element minOccurs='0' name='codigoUnidadeRecolhedora' type='xs:string'/>
+       <xs:element minOccurs='0' name='subNatureza' type='xs:string'/>
+       <xs:element minOccurs='0' name='justificativa' type='xs:string'/>
+       <xs:element minOccurs='0' name='metodologia' type='xs:string'/>
+       <xs:element minOccurs='0' name='memoriaDeCalculo' type='xs:string'/>
+       <xs:element name='valoresBaseExterna'>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element maxOccurs='unbounded' minOccurs='0' name='valorBaseExterna' type='tns:captacaoValorBaseExternaDTO'/>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+       <xs:element minOccurs='0' name='versao' type='xs:int'/>
+       <xs:element minOccurs='0' name='usuarioInclusao' type='xs:string'/>
+       <xs:element minOccurs='0' name='usuarioAlteracao' type='xs:string'/>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name='captacaoValorBaseExternaDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:baseDTO'>
+      <xs:sequence>
+       <xs:element name='exercicio' type='xs:int'/>
+       <xs:element minOccurs='0' name='valor' type='xs:double'/>
+       <xs:element minOccurs='0' name='usuarioInclusao' type='xs:string'/>
+       <xs:element minOccurs='0' name='usuarioAlteracao' type='xs:string'/>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType name='disponibilidadeCaptacaoBaseExternaDTO'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='grupoNaturezaReceita' type='xs:string'/>
+     <xs:element minOccurs='0' name='exercicio' type='xs:int'/>
+     <xs:element name='abertoParaCaptacacao' type='xs:boolean'/>
+     <xs:element minOccurs='0' name='inicioDisponibilidade' type='xs:dateTime'/>
+     <xs:element minOccurs='0' name='fimDisponibilidade' type='xs:dateTime'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='captarBaseExterna'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='credencial' type='tns:credencialDTO'/>
+     <xs:element minOccurs='0' name='captacaoBaseExterna' type='tns:captacaoBaseExternaDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='captarBaseExternaResponse'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='return' type='tns:retornoCaptacaoBaseExternaDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='consultarDetalhesPorGrupo'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='credencial' type='tns:credencialDTO'/>
+     <xs:element minOccurs='0' name='codigoCaptacaoBaseExterna' type='xs:int'/>
+     <xs:element minOccurs='0' name='grupoNaturezaReceita' type='xs:string'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='consultarDetalhesPorGrupoResponse'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='return' type='tns:retornoCaptacaoDetalheBaseExternaDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='retornoCaptacaoDetalheBaseExternaDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:retornoDTO'>
+      <xs:sequence>
+       <xs:element name='detalhesCaptacaoBaseExterna'>
+        <xs:complexType>
+         <xs:sequence>
+          <xs:element maxOccurs='unbounded' minOccurs='0' name='detalheCaptacaoBaseExterna' type='tns:captacaoDetalheBaseExternaDTO'/>
+         </xs:sequence>
+        </xs:complexType>
+       </xs:element>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+  </xs:schema>
+ </types>
+ <message name='WSReceitas_consultarDisponibilidadeCaptacaoBaseExterna'>
+  <part element='tns:consultarDisponibilidadeCaptacaoBaseExterna' name='consultarDisponibilidadeCaptacaoBaseExterna'></part>
+ </message>
+ <message name='WSReceitas_consultarDetalhesPorGrupo'>
+  <part element='tns:consultarDetalhesPorGrupo' name='consultarDetalhesPorGrupo'></part>
+ </message>
+ <message name='WSReceitas_captarBaseExternaResponse'>
+  <part element='tns:captarBaseExternaResponse' name='captarBaseExternaResponse'></part>
+ </message>
+ <message name='WSReceitas_consultarDetalhesPorGrupoResponse'>
+  <part element='tns:consultarDetalhesPorGrupoResponse' name='consultarDetalhesPorGrupoResponse'></part>
+ </message>
+ <message name='WSReceitas_captarBaseExterna'>
+  <part element='tns:captarBaseExterna' name='captarBaseExterna'></part>
+ </message>
+ <message name='WSReceitas_consultarDisponibilidadeCaptacaoBaseExternaResponse'>
+  <part element='tns:consultarDisponibilidadeCaptacaoBaseExternaResponse' name='consultarDisponibilidadeCaptacaoBaseExternaResponse'></part>
+ </message>
+ <portType name='WSReceitas'>
+  <operation name='captarBaseExterna' parameterOrder='captarBaseExterna'>
+   <input message='tns:WSReceitas_captarBaseExterna'></input>
+   <output message='tns:WSReceitas_captarBaseExternaResponse'></output>
+  </operation>
+  <operation name='consultarDetalhesPorGrupo' parameterOrder='consultarDetalhesPorGrupo'>
+   <input message='tns:WSReceitas_consultarDetalhesPorGrupo'></input>
+   <output message='tns:WSReceitas_consultarDetalhesPorGrupoResponse'></output>
+  </operation>
+  <operation name='consultarDisponibilidadeCaptacaoBaseExterna' parameterOrder='consultarDisponibilidadeCaptacaoBaseExterna'>
+   <input message='tns:WSReceitas_consultarDisponibilidadeCaptacaoBaseExterna'></input>
+   <output message='tns:WSReceitas_consultarDisponibilidadeCaptacaoBaseExternaResponse'></output>
+  </operation>
+ </portType>
+ <binding name='WSReceitasBinding' type='tns:WSReceitas'>
+  <soap:binding style='document' transport='http://schemas.xmlsoap.org/soap/http'/>
+  <operation name='captarBaseExterna'>
+   <soap:operation soapAction=''/>
+   <input>
+    <soap:body use='literal'/>
+   </input>
+   <output>
+    <soap:body use='literal'/>
+   </output>
+  </operation>
+  <operation name='consultarDetalhesPorGrupo'>
+   <soap:operation soapAction=''/>
+   <input>
+    <soap:body use='literal'/>
+   </input>
+   <output>
+    <soap:body use='literal'/>
+   </output>
+  </operation>
+  <operation name='consultarDisponibilidadeCaptacaoBaseExterna'>
+   <soap:operation soapAction=''/>
+   <input>
+    <soap:body use='literal'/>
+   </input>
+   <output>
+    <soap:body use='literal'/>
+   </output>
+  </operation>
+ </binding>
+ <service name='WSReceita'>
+  <port binding='tns:WSReceitasBinding' name='WSReceitaPort'>
+   <soap:address location='https://webservice.siop.gov.br:443/services/WSReceita'/>
+  </port>
+ </service>
+</definitions>
