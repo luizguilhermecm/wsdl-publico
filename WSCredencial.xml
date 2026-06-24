@@ -1,0 +1,100 @@
+<definitions name='WSCredencial' targetNamespace='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns='http://schemas.xmlsoap.org/wsdl/' xmlns:soap='http://schemas.xmlsoap.org/wsdl/soap/' xmlns:tns='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
+ <types>
+  <xs:schema targetNamespace='http://servicoweb.siop.sof.planejamento.gov.br/' version='1.0' xmlns:tns='http://servicoweb.siop.sof.planejamento.gov.br/' xmlns:xs='http://www.w3.org/2001/XMLSchema'>
+   <xs:element name='gerarNovaSenha' type='tns:gerarNovaSenha'/>
+   <xs:element name='gerarNovaSenhaResponse' type='tns:gerarNovaSenhaResponse'/>
+   <xs:element name='trocarSenha' type='tns:trocarSenha'/>
+   <xs:element name='trocarSenhaResponse' type='tns:trocarSenhaResponse'/>
+   <xs:complexType name='trocarSenha'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='credencial' type='tns:credencialDTO'/>
+     <xs:element minOccurs='0' name='novaSenha' type='xs:string'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='credencialDTO'>
+    <xs:complexContent>
+     <xs:extension base='tns:baseDTO'>
+      <xs:sequence>
+       <xs:element minOccurs='0' name='email' type='xs:string'/>
+       <xs:element minOccurs='0' name='perfil' type='xs:int'/>
+       <xs:element name='senha' type='xs:string'/>
+       <xs:element name='usuario' type='xs:string'/>
+      </xs:sequence>
+     </xs:extension>
+    </xs:complexContent>
+   </xs:complexType>
+   <xs:complexType abstract='true' name='baseDTO'>
+    <xs:sequence/>
+   </xs:complexType>
+   <xs:complexType name='trocarSenhaResponse'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='return' type='tns:retornoDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='retornoDTO'>
+    <xs:sequence>
+     <xs:element maxOccurs='unbounded' minOccurs='0' name='mensagensErro' nillable='true' type='xs:string'/>
+     <xs:element name='sucesso' type='xs:boolean'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='gerarNovaSenha'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='credencial' type='tns:credencialDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name='gerarNovaSenhaResponse'>
+    <xs:sequence>
+     <xs:element minOccurs='0' name='return' type='tns:retornoDTO'/>
+    </xs:sequence>
+   </xs:complexType>
+  </xs:schema>
+ </types>
+ <message name='WSCredencial_gerarNovaSenhaResponse'>
+  <part element='tns:gerarNovaSenhaResponse' name='gerarNovaSenhaResponse'></part>
+ </message>
+ <message name='WSCredencial_trocarSenha'>
+  <part element='tns:trocarSenha' name='trocarSenha'></part>
+ </message>
+ <message name='WSCredencial_trocarSenhaResponse'>
+  <part element='tns:trocarSenhaResponse' name='trocarSenhaResponse'></part>
+ </message>
+ <message name='WSCredencial_gerarNovaSenha'>
+  <part element='tns:gerarNovaSenha' name='gerarNovaSenha'></part>
+ </message>
+ <portType name='WSCredencial'>
+  <operation name='gerarNovaSenha' parameterOrder='gerarNovaSenha'>
+   <input message='tns:WSCredencial_gerarNovaSenha'></input>
+   <output message='tns:WSCredencial_gerarNovaSenhaResponse'></output>
+  </operation>
+  <operation name='trocarSenha' parameterOrder='trocarSenha'>
+   <input message='tns:WSCredencial_trocarSenha'></input>
+   <output message='tns:WSCredencial_trocarSenhaResponse'></output>
+  </operation>
+ </portType>
+ <binding name='WSCredencialBinding' type='tns:WSCredencial'>
+  <soap:binding style='document' transport='http://schemas.xmlsoap.org/soap/http'/>
+  <operation name='gerarNovaSenha'>
+   <soap:operation soapAction=''/>
+   <input>
+    <soap:body use='literal'/>
+   </input>
+   <output>
+    <soap:body use='literal'/>
+   </output>
+  </operation>
+  <operation name='trocarSenha'>
+   <soap:operation soapAction=''/>
+   <input>
+    <soap:body use='literal'/>
+   </input>
+   <output>
+    <soap:body use='literal'/>
+   </output>
+  </operation>
+ </binding>
+ <service name='WSCredencial'>
+  <port binding='tns:WSCredencialBinding' name='WSCredencialPort'>
+   <soap:address location='https://webservice.siop.gov.br:443/services/credencial/WSCredencial'/>
+  </port>
+ </service>
+</definitions>
